@@ -446,6 +446,14 @@ def main() -> int:
     parser.add_argument("paths", nargs="*", type=Path)
     parser.add_argument("--stdin", action="store_true", help="read stdin, write result to stdout")
     parser.add_argument("--check", action="store_true", help="report only, write nothing")
+    parser.add_argument(
+        "--accept-review", action="store_true",
+        help="keep reporting REVIEW items without counting them toward the exit status",
+    )
+    parser.add_argument(
+        "--lint-report", action="store_true",
+        help="with --check, print compact, line-addressed findings for the outbound checker",
+    )
     parser.add_argument("--diff", action="store_true", help="print a unified diff, write nothing")
     parser.add_argument("--json", action="store_true", help="machine-readable findings on stdout")
     parser.add_argument("--markdown", action="store_true", help="force markdown rules on --stdin")
@@ -472,6 +480,8 @@ def main() -> int:
 
     if args.json and args.diff:
         die("--json and --diff are different output formats; pick one")
+    if args.lint_report and (not args.check or args.stdin or args.json or args.diff):
+        die("--lint-report requires --check and file paths, without --json or --diff")
 
     entries: list[dict] = []
     tables = Tables(ASSETS)
@@ -520,6 +530,18 @@ def main() -> int:
             if args.json:
                 entries.append({"path": str(path), "converted": converted,
                                 "findings": [finding_json(f) for f in findings]})
+            elif args.lint_report:
+                for finding in sorted(findings, key=lambda f: f.severity == "review"):
+                    if finding.settled or finding.severity == "naer":
+                        continue
+                    accepted = finding.severity == "review" and args.accept_review
+                    level = "WARN" if accepted else "ERROR"
+                    detail = " → ".join(filter(None, (finding.source, "｜".join(finding.candidates))))
+                    if finding.note:
+                        detail += f" ({finding.note})"
+                    if finding.severity == "review" and not accepted:
+                        detail += "; fix: after review, use --accept-review (exit 0 if only REVIEW remains)"
+                    print(f"{path}:{finding.line}:{finding.col}: {level} [{finding.severity}] {detail}")
             else:
                 report(str(path), findings, converted, review_all=args.review_all)
 
@@ -538,10 +560,16 @@ def main() -> int:
         f"{protected} in protected regions, {advisory} NAER advisories",
         file=sys.stderr,
     )
+    if review and not args.accept_review and not args.json:
+        print(
+            "After reviewing the remaining findings, use --accept-review to exit 0 "
+            "when REVIEW is the only remaining issue.",
+            file=sys.stderr,
+        )
 
     if must_fix:
         return EXIT_MUST_FIX
-    if review or protected:
+    if protected or (review and not args.accept_review):
         return EXIT_REVIEW
     return EXIT_CLEAN
 

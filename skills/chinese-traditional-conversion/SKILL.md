@@ -135,6 +135,9 @@ preposition becomes `透過` or `藉由`, `对…进行…` constructions unwind
 
 Re-run `--check`. Zero must-fix items is the gate. Review items may legitimately remain when you
 have consciously judged each one, so exit `1` is an acceptable end state and exit `2` is not.
+After reviewing the remaining findings, use `--check --accept-review` to keep
+them visible without letting `REVIEW` affect the exit status. This does not waive
+`MUST FIX` or `PROTECTED`. For line-addressed checker output, add `--lint-report`.
 
 ### 6. Report to the user
 
