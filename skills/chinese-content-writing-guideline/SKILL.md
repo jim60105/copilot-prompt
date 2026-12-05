@@ -59,7 +59,10 @@ The verb must name what actually happens to the object. Test: if the verb's ever
 - 信按收件的地方分堆 → 信按寄往的地方分堆（分堆的依據是寄往，不是收件）
 - 甜味留在木頭上 → 甜味滲進木頭裡（留在表面與滲進材料是兩件事）
 - 攤開缺口 → 列出缺口
-- 吃記憶體 → 佔用記憶體
+- 吃記憶體 → 佔用記憶體；吃掉這個間隔的餘裕 → 涵蓋這段空檔的大部分
+- 市場先結算治理風險 → 市場開始反映治理風險（結算的對象是帳款與交易，風險是被反映或評估）
+- 把一場遷移折算完畢 → 把遷移成本反映在價格上
+- 比特幣三個字缺席 → 文件中沒有提到比特幣（缺席的主詞是人，對象是會議或場合；拿它代替「沒有」是假裝成正面陳述的否定）
 - 塞進 JSON → 寫進 JSON
 - 餵給 block → 傳給 block
 
@@ -100,7 +103,7 @@ A noun in a verb slot, or a verb in a noun slot, makes the sentence claim an act
 
 AI-drafted Chinese deletes what the reader needs: the subject, the connective, and the concrete content of an event. The line stays grammatical and short, and the reader has to reconstruct the missing relation. A human writing the same fact unfolds it.
 
-- Keep one subject per predicate chain. 「讓旅人有地方歇息、睡覺，也能安靜地練劍」 changes subject from the inn to the guest mid-clause.
+- Keep one subject per predicate chain. 「讓旅人有地方歇息、睡覺，也能安靜地練劍」 changes subject from the inn to the guest mid-clause. The same applies to non-fiction: 「以太坊基金會把官方底線訂在 2029 年 12 月，研究員 Justin Drake 提議提前到 2028 年」 switches from the foundation to a researcher after a bare comma. Give each subject its own sentence, or mark the turn with a connective（基金會研究員 Justin Drake 則提議⋯）.
 - Unfold stacked modifiers：一個靠黑水潭淬火的鐵匠村 → 一座鐵匠村，村裡的鐵都用黑水潭的水淬火。
 - Do not date a state change with an event adverbial：黑髮在一場火之後剪短 → 有回爐火燒到她的頭髮，索性剪短。
 - Name the content instead of a placeholder（發生的事、各種、瑣事）：say what was observed, listed, or reported.
@@ -148,7 +151,7 @@ Run the review checklist and linter of `writing-style-guideline` first. Then run
 some-command | <skill-dir>/scripts/lint.sh -
 ```
 
-It reports 「您」, sentence-final 「的，」「的。」, missing CJK–alphanumeric spacing, half-width punctuation next to Chinese characters, and high-confidence calques such as 折入 as `ERROR`; reduplicated words, bare answers such as 「是。」 and 「收。」, mainland terminology (with the Taiwan replacement in the rule name), ambiguous calques, collocation mismatches such as 一條訊息 and 吃記憶體, and lowercase English terms that appear more than once as `WARN`. Code blocks, inline code, URLs, and link definitions are skipped. Legitimate reduplication such as 謝謝, terms in other senses (對象 as a partner, 落地 as a physical landing, 回填 in earthworks), classifiers in other senses, and a bare answer to a definition or count question are expected warnings. Coined nouns are not machine-detectable and need the manual pass. The script needs GNU grep with PCRE support; on macOS set `GREP=ggrep`.
+It reports 「您」, sentence-final 「的，」「的。」, missing CJK–alphanumeric spacing, half-width punctuation next to Chinese characters, and high-confidence calques such as 折入 as `ERROR`; reduplicated words, bare answers such as 「是。」 and 「收。」, mainland terminology (with the Taiwan replacement in the rule name), ambiguous calques, collocation mismatches such as 一條訊息, 吃記憶體, and 缺席 used in place of 沒有, and lowercase English terms that appear more than once as `WARN`. Code blocks, inline code, URLs, and link definitions are skipped. Legitimate reduplication such as 謝謝, terms in other senses (對象 as a partner, 落地 as a physical landing, 回填 in earthworks), classifiers in other senses, and a bare answer to a definition or count question are expected warnings. Coined nouns are not machine-detectable and need the manual pass. The script needs GNU grep with PCRE support; on macOS set `GREP=ggrep`.
 
 Then verify every item below:
 

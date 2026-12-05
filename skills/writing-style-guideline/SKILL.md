@@ -34,9 +34,20 @@ Readers decide within the first paragraph whether to keep reading, so the conclu
 - Subsequent paragraphs provide evidence and limitations
 - Closing paragraph must not use slogan-style endings
 - Use natural paragraphs with `##` and `###` subheadings
+- A subheading names what the section covers. Do not use a heading to deliver a verdict, a punchline, or a metaphor: 「這項攻擊的運算成本超過宇宙」→「這項攻擊在實際參數下的成本」, 「兩條被綁在一起的新聞」→「論文與警告在同一週出現」.
+- Do not write a teaser paragraph that only announces that the sections below will explain something (「A、B 與 C 各自說明一部分。」). Either state the conclusion or give a plain one-sentence outline of the order of topics.
 - Avoid bullet lists unless explicitly requested or justified; prefer prose
 - Use markdown reference-style links for external sources only, not for internal links. Each reference link should appear only once in the article.
 - Format all reference-style links using markdown so they display as "links." Use the webpage title (curl fetch it!) as the link text for each reference-style link.
+
+## Paragraph Endings and Punchlines
+
+A reader can absorb one emphatic line per section. When every paragraph ends on a quotable aphorism, the text hits the reader's attention every two or three sentences, and reading becomes tiring. The aphorism also restates the paragraph instead of adding a fact.
+
+- End a paragraph on a fact, a number, or the inference the evidence supports. Do not append a summary maxim that restates the paragraph in slogan form: 「市場替一個沒有論文的主張定價，速度比 CIRG 讀完四篇論文還快。」「去中心化讓比特幣關不掉，升級也因此變慢。」「程式碼寫起來很快，取得所有人的升級同意很慢。」
+- Do not isolate a single commentary sentence as its own paragraph for emphasis. Fold it into the paragraph it comments on, or delete it if it repeats that paragraph.
+- Do not explain your own figure of speech (「『銀河級』在這裡是字面意思」). Give the number and drop the figure.
+- Test: read three consecutive paragraphs and count the sentences that could be screenshotted and shared on their own. More than one means rewrite.
 
 ## Dialogue and Quoted Speech
 
@@ -46,6 +57,7 @@ The inverted pyramid governs exposition, not a character talking. Quoted speech 
 - Do not echo the question's polarity. When the question is 「會不會…」 or "Would you...", the reply must not begin with 會／不會 or "Yes"/"No" as a stamp on the asker's wording. Answer inside the speaker's own sentence.
 - Do not give every reply the same three beats of answer, detail, general rule. A character who closes each turn with a maxim reads as a lecturer, not as a person in a conversation.
 - Do not pre-load the question. When the asker's line already states the answer (「⋯是踏昏的意思嗎？」), the reply can only confirm it. Leave the question open so the answer carries information.
+- Do not stage a setup and punchline. A line whose only job is to hand the other speaker a cue (「帳單上寫什麼」 so the reply can be 「協調時間，五年起跳」) turns the exchange into a sketch. The asker should ask what a reader would actually want to know.
 - Different speakers need different syntax, not different vocabulary alone. If every character uses the same sentence rhythm, the reader hears one writer behind every mask.
 
 Two cases keep a short answer. A fill-in-the-blank question such as a name's meaning or a count takes the answer as a bare word. A deliberately blunt character may answer short when a particle or a retort carries the voice (`「膩啊。怎麼不膩。」`). The defect is the bare predicate plus full stop used as a template, not brevity itself.
@@ -63,8 +75,9 @@ These principles keep every claim checkable by the reader.
 
 1. **Facts First**: All judgments must rest on verifiable data, case studies, or explicit logic. No vague attributions like 「研究指出」 or 「資料顯示」 ("studies show", "data suggests")
 2. **Direct Statement**: Prefer neutral, verifiable declarative and conditional sentences
-3. **De-templated Rhythm**: Avoid mechanical three-point structures and symmetrical parallelism
-4. **Clear Communication**: One point per sentence and one main clause per predicate chain. A comma is not a connective. When two clauses are joined only by 「，」 and the reader must supply the relation（因為、但、所以、之後）, write the connective or split the sentence.
+3. **Positive Statement**: When a fact can be stated as what is, do not state it as what is not. 「聲明沒有提到演算法名稱」 is acceptable once; a paragraph of 「沒有…也沒有…」 should become what the statement did contain. Never fake a positive by substituting a verb that carries the negation, such as 「比特幣三個字缺席」 or 「論文、背書全部缺席」; that is a collocation error and reads as more machine-written than the plain negative.
+4. **De-templated Rhythm**: Avoid mechanical three-point structures and symmetrical parallelism
+5. **Clear Communication**: One point per sentence and one main clause per predicate chain. A comma is not a connective. When two clauses are joined only by 「，」 and the reader must supply the relation（因為、但、所以、之後）, write the connective or split the sentence.
 
 ## Hard Constraints
 
@@ -73,7 +86,7 @@ These principles keep every claim checkable by the reader.
 These devices are the most recognisable fingerprints of templated writing. A contrastive construction invents a wrong view only to knock it down; a tricolon pads one point into three; a chain of rhetorical questions delays the answer; an em-dash bolts an afterthought onto a sentence instead of giving it its own. Each one adds rhythm without adding information.
 
 - **Contrastive Construction** (「不是…是」「不是…而是」「這不是…，是」「差別不在於…而在於…」; in English "not X, but Y", "It's not X, it's Y", "The difference isn't X, it's Y"): never use. Zero instances allowed; grep the literal strings 不是…而是 / 這不是…是 / 差別不在 (or `not .*, but`, `isn't .*, it's` in English) to verify. Rewrite each as a direct statement of the fact.
-- **Parallelism/Tricolons**: never use
+- **Parallelism/Tricolons**: never use. This includes the two-part antithesis, where two clauses with matching shape set one actor or outcome against another (「老幣的持有者把幣換到新地址，借錢做多的人在同一時間遭到斷頭。」「搬遷的時程由全網協調決定，數學只負責提供路線。」「AI 與市場都加快了反應速度，治理仍照原本的步調前進。」). Count by shape, not by number of items.
 - **Rhetorical Questions**: max once per post, must not chain >2, concrete answer must follow
 - **Em-dash** (—— in Chinese, — in English): never use. Zero instances allowed; grep the literal glyph to verify. Rewrite with a comma, a semicolon, or a standalone sentence instead.
 
@@ -118,6 +131,9 @@ Apply these transformations when a restricted pattern appears:
 
 - Contrastive Construction (any variant) → direct statement. e.g. 「這不是建議，是正確性要求」→「這是正確性要求」；「預測不是 X，而是 Y」→「預測直接以 Y 承載」
 - Tricolon parallelism → consolidate into one prose paragraph
+- Two-part antithesis → state the relation with a connective (因為、所以、同一天、但), or give each half its own sentence with its own evidence
+- Paragraph-ending maxim → delete it; if it carried an inference the paragraph lacks, rewrite it as a plain inference sentence
+- Faked positive (「缺席」 for 「沒有」) → state what was present, or use the plain negative once
 - Rhetorical question → declarative problem-and-answer format
 - Em-dash → extract into independent sentence or conditional qualification
 - Bare answer plus full stop (`「收。⋯」`) → carry the answer on a particle or continue into the reason (`「收喔，新鮮的⋯」`), or drop the answer and state the fact
@@ -144,5 +160,7 @@ Then verify every item:
 5. Are sentences overlong? Split into short sentences with clear subject-verb-object structure.
 6. Does every word collocate with the word it governs? Check verb–object, verb–noun part of speech, and classifier–noun pairings; a pairing that joins different semantic fields must be rewritten with the word that names the actual mechanism.
 7. Does any paragraph pad one point into three parallel items, or lean on a metaphor where the fact would do? The linter cannot see these.
-8. Does any quoted reply open with a one-word sentence plus a full stop, echo the question's polarity, or close with a maxim? Rewrite the template cases; keep a bare word only when the question asks for a term or the particle carries the character.
-9. Did you also run the review checklist and linter of the language-specific skill (e.g. `chinese-content-writing-guideline`)?
+8. Does any quoted reply open with a one-word sentence plus a full stop, echo the question's polarity, or close with a maxim? Does any line exist only to feed the next speaker a punchline? Rewrite the template cases; keep a bare word only when the question asks for a term or the particle carries the character.
+9. Does any paragraph end on a slogan, or stand alone as one emphatic sentence? Do two clauses mirror each other's shape to set one thing against another? Does any heading deliver a verdict instead of naming the topic?
+10. Are negatives used where a positive statement would do, or disguised with a verb such as 「缺席」?
+11. Did you also run the review checklist and linter of the language-specific skill (e.g. `chinese-content-writing-guideline`)?
