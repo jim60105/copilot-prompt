@@ -24,7 +24,10 @@ Taiwan readers parse full-width punctuation, CJK–Latin spacing, and Taiwan ter
 - Write in **Traditional Chinese 正體中文** (zh-TW) with full-width punctuation（，。、；：「」『』（）！？）
 - Always insert a single space between Chinese characters and alphanumeric characters (e.g., `使用 Docker 建立`)
 - Use standard Taiwan Traditional Chinese terminology for technical terms
-- Address readers as 「讀者」「大家」「各位」 or 「你」, never 「您」
+- **Reader address depends on the setting.** Decide which setting the text is in before choosing a pronoun, and ask the user when the setting is unclear.
+  - Expository writing that speaks to a reader implicitly, including but not limited to blog posts, long-form articles, and the narration of a novel: do not use 「你」. Leave the reader unaddressed, which most sentences allow（「你要在 README 裡顯示外部圖片的話」 → 「要在 README 裡顯示外部圖片」）, or write 「讀者」 when one sentence has several possible subjects and the reader must be told apart. Before keeping 「讀者」, confirm the referent: in 「使用者很容易推測⋯，讀者也可能以為⋯」 both clauses mean the product's users, so the second subject is 「使用者」 or nothing.
+  - Interactive settings, including chat replies, dialogue inside a novel or a game, and social media posts: 「你」 fits and is preferred.
+  - Never use 「您」 in any setting.
 - Refer to the author as 「我」, never 「我們」
 
 ## Grammar Constraints
@@ -33,6 +36,7 @@ The 「是…的」 tail and reduplicated words soften a statement into speech-l
 
 - **Sentence-final 的**: never end a clause with 「的」 immediately before 「，」 or 「。」 (the 「是…的」 emphatic tail). Rewrite as a plain declarative, drop the 的, or fold the 的-phrase into the clause so it no longer lands on the boundary.
 - Avoid reduplicated words (疊字)
+- **如果 and 若**: choose by register. Formal writing such as documentation, specifications, and notices leans to 「若」. Spoken register, including dialogue and chat, uses 「如果」. Semi-formal writing such as a blog post mixes the two, chosen by rhythm and context: 「若」 suits short conditions in instructions and technical notes（若開啟了預覽部署、若只啟用一個）, and 「如果」 suits first-person reasoning, a long cause-and-effect scenario, or a condition with alternatives joined by 或是.
 
 ## Spoken Register
 
@@ -58,6 +62,7 @@ The verb must name what actually happens to the object. Test: if the verb's ever
 - 板材都在這裡做 → 弓、箭在這裡做，木板在這裡備好（板材是材料，被做的是成品）
 - 信按收件的地方分堆 → 信按寄往的地方分堆（分堆的依據是寄往，不是收件）
 - 甜味留在木頭上 → 甜味滲進木頭裡（留在表面與滲進材料是兩件事）
+- 解決多年的維護工作 → 卸下多年的維護負擔（解決的對象是問題，工作與負擔是被卸下或交出去的東西）
 - 攤開缺口 → 列出缺口
 - 吃記憶體 → 佔用記憶體；吃掉這個間隔的餘裕 → 涵蓋這段空檔的大部分
 - 市場先結算治理風險 → 市場開始反映治理風險（結算的對象是帳款與交易，風險是被反映或評估）
@@ -67,6 +72,14 @@ The verb must name what actually happens to the object. Test: if the verb's ever
 - 餵給 block → 傳給 block
 
 The same test catches calques of English verb–object pairs. 打開一張工單 → 建立工單, 舉起一個問題 → 提出問題, 遞送價值 → 帶來價值.
+
+### Subject and Verb
+
+The subject must be what actually performs the action. Two failures recur. A noun that is only the target or the place becomes the doer, and an abstract noun such as 功能、機制、設計 takes a verb of duty or intent（負責、決定、記錄）.
+
+- 每個資料夾都自動產生分享頁 → 程式替每個資料夾自動產生分享頁（資料夾是對象，產生頁面的是程式）
+- 使用者也可以把整組打包成 ZIP 下載 → 使用者也可以讓發布頁把整組檔案打包成 ZIP 再下載（打包的是頁面）
+- 這項功能只負責記錄我想發布的資料夾 → 管理頁在這裡做的事，只是把我想發布的資料夾記錄下來
 
 ### Verb and Noun
 
@@ -110,6 +123,7 @@ AI-drafted Chinese deletes what the reader needs: the subject, the connective, a
 - Use the everyday verb, not the report noun：當熱源 → 借她的窯火加熱；一併零售 → 也擺在牆上一起賣。
 - Commas do not state relations. Write the connective, or split the sentence, whenever two clauses are joined only by 「，」 and the reader must supply 因為、但、所以、之後。
 - Every clause needs a predicate it can attach to. A bare adjective or noun between commas（句子短、熱心又務實）is a list item; it belongs only beside a clause that carries the verb.
+- Bullet items follow the same rules as prose. Write each item as a sentence with its own subject; a bare verb phrase（決定哪些資料夾要發布。）drops the actor that the reader needs（我要在管理頁上決定哪些資料夾要發布。）. A bold label that opens an item needs a predicate: 「**發布頁**，給使用者看」 → 「**發布頁**是給使用者看的頁面，我對它有三項需求。」 A lead-in such as 「一個給使用者下載檔案，一個給我自己管理」 has no verb either; name who does what（使用者在發布頁下載檔案，我在管理頁設定要分享哪些資料夾）.
 
 ## English Terms
 
@@ -161,12 +175,12 @@ Then verify every item below:
 4. Is there English term appears multiple times?
 5. Are Taiwan terminology mappings applied?
 6. Any calque of an English phrase, such as 折入? Check the No Calques table.
-7. Does every verb fit its object, every noun sit in the right part of speech, and every classifier fit its noun? Check the Collocation section.
-8. Does any line compress by dropping a subject, a connective, or the content of an event? Read it aloud and repair every place where you had to infer the relation.
+7. Does every verb fit its object and its subject, every noun sit in the right part of speech, and every classifier fit its noun? Check the Collocation section.
+8. Does any line or bullet item compress by dropping a subject, a connective, a predicate, or the content of an event? Read it aloud and repair every place where you had to infer the relation.
 9. Is any noun invented for a concept that already has a zh-TW name? Check the No Coined Nouns section.
 10. Does any spoken reply open with a bare predicate and a full stop (「是。」「對。」「會。」「收。」)? Rewrite with a particle, an interjection, or a direct continuation.
 11. Does any spoken turn open with a noun heading or end with a general rule? Fold the heading into the sentence and cut the rule.
 
 ## Reference: Terminology Mappings
 
-When writing content, apply these Traditional Chinese mappings: create = 建立, object = 物件, queue = 佇列, stack = 堆疊, information = 資訊, invocation = 呼叫, code = 程式碼, running = 執行, library = 函式庫, schematics = 原理圖, building = 建構, Setting up = 設定, package = 套件, video = 影片, for loop = for 迴圈, class = 類別, Concurrency = 平行處理, Transaction = 交易, Transactional = 交易式, Code Snippet = 程式碼片段, Code Generation = 程式碼產生器, Any Class = 任意類別, Scalability = 延展性, Dependency Package = 相依套件, Dependency Injection = 相依性注入, Reserved Keywords = 保留字, Metadata =  Metadata, Clone = 複製, Memory = 記憶體, Built-in = 內建, Global = 全域, Compatibility = 相容性, Function = 函式, Refresh = 重新整理, document = 文件, example = 範例, demo = 展示, quality = 品質, tutorial = 指南, recipes = 秘訣, byte = 位元組, bit = 位元, context = 脈絡, tech stack = 技術堆疊, equation = 方程式, activate = 啟動、觸發, feedback = 回饋
+When writing content, apply these Traditional Chinese mappings: create = 建立, object = 物件, queue = 佇列, stack = 堆疊, information = 資訊, invocation = 呼叫, code = 程式碼, running = 執行, library = 函式庫, schematics = 原理圖, building = 建構, Setting up = 設定, package = 套件, video = 影片, for loop = for 迴圈, class = 類別, Concurrency = 平行處理, Transaction = 交易, Transactional = 交易式, Code Snippet = 程式碼片段, Code Generation = 程式碼產生器, Any Class = 任意類別, Scalability = 延展性, Dependency Package = 相依套件, Dependency Injection = 相依性注入, Reserved Keywords = 保留字, Metadata =  Metadata, Clone = 複製, Memory = 記憶體, Built-in = 內建, Global = 全域, Compatibility = 相容性, Function = 函式, Refresh = 重新整理, document = 文件, example = 範例, demo = 展示, quality = 品質, tutorial = 指南, repository = 儲存庫 (write Git 儲存庫 or GitHub 儲存庫 by context, never the mainland 版本庫), recipes = 秘訣, byte = 位元組, bit = 位元, context = 脈絡, tech stack = 技術堆疊, equation = 方程式, activate = 啟動、觸發, feedback = 回饋

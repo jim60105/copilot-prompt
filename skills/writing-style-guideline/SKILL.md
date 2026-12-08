@@ -23,7 +23,7 @@ Some rules below quote zh-TW literals because they were first written for Chines
 A single named author with a direct line to the reader reads as accountable; a corporate 「我們」 or "we" hides who is making the claim.
 
 - Refer to the author in the first-person singular (「我」, "I"), never the first-person plural (「我們」, "we").
-- Address readers directly and informally (「你」, "you"); avoid overly formal or distant forms of address.
+- Never use formal or distant forms of address. Choose the address by setting, and ask the user when the setting is unclear. In expository writing that speaks to a reader implicitly (blog posts, long-form articles, novel narration), do not address the reader as "you"; leave the address out, or name "the reader" only to tell the reader apart from another subject in the same sentence. In interactive settings (chat replies, dialogue in a novel or game, social media posts), address the other party directly as "you". The language-specific skill sets the exact words.
 
 ## Structure
 
@@ -36,7 +36,9 @@ Readers decide within the first paragraph whether to keep reading, so the conclu
 - Use natural paragraphs with `##` and `###` subheadings
 - A subheading names what the section covers. Do not use a heading to deliver a verdict, a punchline, or a metaphor: 「這項攻擊的運算成本超過宇宙」→「這項攻擊在實際參數下的成本」, 「兩條被綁在一起的新聞」→「論文與警告在同一週出現」.
 - Do not write a teaser paragraph that only announces that the sections below will explain something (「A、B 與 C 各自說明一部分。」). Either state the conclusion or give a plain one-sentence outline of the order of topics.
-- Avoid bullet lists unless explicitly requested or justified; prefer prose
+- Avoid bullet lists unless explicitly requested or justified; prefer prose. A list is justified for independent items the reader checks or looks up one at a time: prerequisites, format or validation rules, error conditions, differences from a familiar tool, step-by-step actions. Keep prose wherever sentences depend on each other through cause, reasoning, or trade-offs, such as motivation, architecture, and cost calculations. Write every list item as a full sentence.
+- One topic per paragraph. A paragraph that strings together unrelated facts（the reason for a design, where errors are logged, what happens when a file is missing）is compression: split it, and open each new paragraph with the words that tie it to the previous one（「規則檔不存在時，結果和規則檔失效相同」）.
+- Explain on first mention. When a sentence or list item names a syntax, feature, or term the text has not introduced, add a short parenthetical at that point（「`[...]` 沒有閉合（`[abc]`、`[a-z]` 這類寫法用來比對集合中的任一字元）」）.
 - Use markdown reference-style links for external sources only, not for internal links. Each reference link should appear only once in the article.
 - Format all reference-style links using markdown so they display as "links." Use the webpage title (curl fetch it!) as the link text for each reference-style link.
 
@@ -74,6 +76,8 @@ Two cases keep a short answer. A fill-in-the-blank question such as a name's mea
 These principles keep every claim checkable by the reader.
 
 1. **Facts First**: All judgments must rest on verifiable data, case studies, or explicit logic. No vague attributions like 「研究指出」 or 「資料顯示」 ("studies show", "data suggests")
+   - Keep the source's scope when paraphrasing. Documentation that says pinning a major version "keeps the build reproducible" does not support "every build uses the same version"; a migration that hands the server to a provider does not remove "all future security changes", only those of the server and runtime. Check each claim against the source, or the user's own words, before strengthening it.
+   - When turning a voice transcript into prose, keep every point the speaker made, drop fillers and feeling verbs（「我感覺」）, and apply the scope check above to each claim.
 2. **Direct Statement**: Prefer neutral, verifiable declarative and conditional sentences
 3. **Positive Statement**: When a fact can be stated as what is, do not state it as what is not. 「聲明沒有提到演算法名稱」 is acceptable once; a paragraph of 「沒有…也沒有…」 should become what the statement did contain. Never fake a positive by substituting a verb that carries the negation, such as 「比特幣三個字缺席」 or 「論文、背書全部缺席」; that is a collocation error and reads as more machine-written than the plain negative.
 4. **De-templated Rhythm**: Avoid mechanical three-point structures and symmetrical parallelism
@@ -156,8 +160,8 @@ Then verify every item:
 1. Do consecutive paragraph openings use the same rhetorical device? Rewrite if yes.
 2. Do any restricted devices exceed their quota? Retain only the most necessary instance.
 3. Does each key claim have evidence? Downgrade unsupported claims to hypotheses.
-4. Are there unsourced strong assertions? Rewrite to conditional qualifications.
-5. Are sentences overlong? Split into short sentences with clear subject-verb-object structure.
+4. Are there unsourced strong assertions, or paraphrases that claim more than the source or the user said? Rewrite to conditional qualifications or narrow the scope.
+5. Are sentences overlong, or does a paragraph carry more than one topic? Split into short sentences with clear subject-verb-object structure, and give each topic its own paragraph.
 6. Does every word collocate with the word it governs? Check verb–object, verb–noun part of speech, and classifier–noun pairings; a pairing that joins different semantic fields must be rewritten with the word that names the actual mechanism.
 7. Does any paragraph pad one point into three parallel items, or lean on a metaphor where the fact would do? The linter cannot see these.
 8. Does any quoted reply open with a one-word sentence plus a full stop, echo the question's polarity, or close with a maxim? Does any line exist only to feed the next speaker a punchline? Rewrite the template cases; keep a bare word only when the question asks for a term or the particle carries the character.
