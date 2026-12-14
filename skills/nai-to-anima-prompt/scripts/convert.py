@@ -35,6 +35,7 @@ NAI_QUALITY_TAGS = {
     "aesthetic",
     "no text",
     "location",
+    "absurdres",
 }
 
 # NAI-specific meta tags that are not Danbooru tags. The agent rewrites the

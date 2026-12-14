@@ -56,5 +56,5 @@ These have no Danbooru meaning. Drop the pure quality ones; turn the ones that d
 | `visual novel cg` | NL: "a visual novel event CG" |
 | `visual novel chibi` | tag `chibi` + NL "visual novel style" |
 | `visual novel sprite` | NL: "a visual novel character sprite, standing pose" |
-| NAI quality presets (`very aesthetic`, `masterpiece`, `amazing quality`, `no text`, `location`, …) | drop; the Anima template supplies quality |
+| NAI quality presets (`very aesthetic`, `masterpiece`, `amazing quality`, `no text`, `location`, `absurdres`, …) | drop; the Anima template supplies quality |
 | Year tags (`year 2025`, `year 2026`, …) | drop; treated as quality tags |
