@@ -13,6 +13,8 @@ composition, background, lighting, art style,
 year 2025, high complexity, very aesthetic, masterpiece, rating:general
 ```
 
+Tags may also carry a category prefix: `count:1girl`, `character:frieren`, `copyright:sousou no frieren`, `general:…`. The prefix is NAI-only; the bare tag is the Danbooru tag.
+
 Parentheses are literal characters in NAI (`fate (series)`), never emphasis.
 
 ## Weights

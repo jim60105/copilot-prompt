@@ -70,6 +70,16 @@ RATING_MAP = {
 # (1girl, 2boys, ...) already carries this information in Danbooru style.
 CHARACTER_GENDER_WORDS = {"girl", "boy", "woman", "man", "other", "1girl", "1boy", "1other"}
 
+# Category prefixes NAI can put in front of a Danbooru tag ("count:1girl",
+# "character:frieren"). Anima expects the bare tag. artist:, rating: and
+# meta: are handled separately because they change the tag itself.
+NAMESPACE_PREFIXES = {"count", "character", "copyright", "series", "general", "franchise"}
+NAMESPACE_RE = re.compile(r"^([a-z]+):\s*(\S.*)$", re.IGNORECASE)
+
+# NAI year tags ("year 2025") steer recency the way quality tags steer
+# polish, so they are dropped together with the quality presets.
+YEAR_TAG_RE = re.compile(r"^year\s+\d{4}$", re.IGNORECASE)
+
 INTERACTION_RE = re.compile(r"^(source|target|mutual)#\s*(.+)$", re.IGNORECASE)
 WEIGHT_OPEN_RE = re.compile(r"(-?\d*\.?\d+)::")
 TEXT_BLOCK_RE = re.compile(r"(?:^|,)\s*Text:\s*(.*)$", re.DOTALL)
@@ -170,10 +180,14 @@ def convert_section(section: str, is_character: bool, char_index: int | None, re
     char_tags: list[str] = []
     for raw, weight in tokenize(section):
         tag = normalize_tag(raw)
-        low = tag.lower()
         if not tag:
             continue
-        if low in NAI_QUALITY_TAGS:
+        nm = NAMESPACE_RE.match(tag)
+        if nm and nm.group(1).lower() in NAMESPACE_PREFIXES:
+            report["stripped_prefixes"].append(tag)
+            tag = nm.group(2).strip()
+        low = tag.lower()
+        if low in NAI_QUALITY_TAGS or YEAR_TAG_RE.match(low):
             report["dropped_quality"].append(tag)
             continue
         if low in NAI_META_TAGS:
@@ -241,6 +255,7 @@ def convert(base: str, characters: list[dict], negative: str, char_negatives: li
         "text_in_image": [],
         "negative_from_weights": [],
         "dropped_zero_weight": [],
+        "stripped_prefixes": [],
     }
     base_res = convert_section(base, False, None, report)
     merged = list(base_res["tags"])
@@ -282,6 +297,7 @@ def convert(base: str, characters: list[dict], negative: str, char_negatives: li
         **report,
         "dropped_quality": dedupe(report["dropped_quality"]),
         "nai_meta": dedupe(report["nai_meta"]),
+        "stripped_prefixes": dedupe(report["stripped_prefixes"]),
     }
 
 

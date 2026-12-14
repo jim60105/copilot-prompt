@@ -45,13 +45,13 @@ Use the script instead of converting by hand. Brace arithmetic (`{{{tag}}}` = 1.
 | `negative_from_weights` | the subset that came from negative weights |
 | `rating` | Anima safety tag mapped from `rating:*`, or null |
 | `nai_meta` | NAI-only tags removed from the tag list; handle them in Step 3 |
-| `dropped_quality` | NAI quality tags removed; the Anima template replaces them |
+| `dropped_quality` | NAI quality tags and year tags (`year 2025`) removed; the Anima template replaces them |
 | `interactions` | `source#`/`target#`/`mutual#` actions per character; the plain action tag is already in `positive_tags` |
 | `text_in_image` | content of `Text:` blocks |
 | `conflicts` | concepts one character has and another suppresses with a negative weight; kept positive, removed from the negative |
 | `unmapped`, `dropped_zero_weight` | things to mention in the notes |
 
-What the script already did, so you do not redo it: `{}`/`[]`/`n::…::` → `(tag:w)` with two decimals; literal `( )` → `\( \)`; `artist:name` → `@name`; `blue_eyes` → `blue eyes` (keeps `score_7`, `^_^`); character `girl`/`boy` words left out of `positive_tags` because the base count tag covers them.
+What the script already did, so you do not redo it: `{}`/`[]`/`n::…::` → `(tag:w)` with two decimals; literal `( )` → `\( \)`; `artist:name` → `@name`; category prefixes such as `count:1girl`, `character:frieren`, `copyright:…` stripped to the bare tag; `blue_eyes` → `blue eyes` (keeps `score_7`, `^_^`); character `girl`/`boy` words left out of `positive_tags` because the base count tag covers them.
 
 If the script cannot run, do the same conversions by hand following `references/nai-syntax.md`.
 
