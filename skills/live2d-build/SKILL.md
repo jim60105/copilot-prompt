@@ -10,6 +10,12 @@ metadata:
 
 Keep the approved artwork separate from generated files. Before rigging the full character, export one working eye and test it in the target player.
 
+## Choose the next step
+
+- **Starting from a clean machine:** read [Toolchain](references/toolchain.md) for the tested versions, acquisition steps and which dependencies your workflow can skip.
+- **Generating the rig from code:** follow [Programmatic export](references/programmatic-export.md) for the Python point format, Kotlin adapter and separate MOC3 and CMO3 checks.
+- **Checking an exported model:** use [Runtime validation](references/runtime-validation.md) to drive a manual Web player, measure vertices and record fixed-rate clips.
+
 ## Establish the production contract
 
 Trace the eye from the editable master through the ArtMesh and texture page to the rendered frame. Identify which build steps overwrite manual edits. If you have only a compiled MOC3, request the editable project before changing the rig.
