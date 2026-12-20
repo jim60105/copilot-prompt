@@ -12,6 +12,11 @@ Keep the approved artwork separate from generated files. Before rigging the full
 
 ## Choose the next step
 
+- **Artwork preparation:** choose the relevant companion skill below if installed. Keep the original canvas throughout and return to this guide for mesh placement and export.
+  - `live2d-outfit-generation`: create a garment on an approved body. Save the registered parent, locked repaint and edit mask for separation.
+  - `live2d-art-separation`: recover transparent parts from a flat illustration or aligned repaint. Carry crop offsets and reconstructed hidden paint into assembly.
+  - `live2d-svg-reconstruction`: redraw a part as editable groups. Compare the whole drawing with the recomposed groups at export density.
+  - `live2d-art-validation`: check registered artwork before rigging. Review protected pixels, silhouette discrepancies and coverage behind moving parts.
 - **Starting from a clean machine:** read [Toolchain](references/toolchain.md) for the tested versions, acquisition steps and which dependencies your workflow can skip.
 - **Generating the rig from code:** follow [Programmatic export](references/programmatic-export.md) for the Python point format, Kotlin adapter and separate MOC3 and CMO3 checks.
 - **Checking an exported model:** use [Runtime validation](references/runtime-validation.md) to drive a manual Web player, measure vertices and record fixed-rate clips.
