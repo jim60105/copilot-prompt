@@ -82,3 +82,20 @@ Merge the generated sidecar entries into `FileReferences` in `<stem>.model3.json
 For editable readback, load `Cmo3.read(bytes)`, cast its root to `CModelSource` and call `Cmo3Import.fromModelSource(root)`. Reconstruct pages with `cmo3AtlasPages(root, archive::extractLayerPng)` where `archive` is the read result. Compare mesh IDs, tile placements, source links, UVs and page PNGs with the original IR. For dense art check the material-to-canvas scale equals `1/density`.
 
 This CMO3 target can report unsupported hit-area declarations while retaining the meshes. If accepted, allow only the named CMO3 loss for known hit IDs. Keep the declarations in the Web manifest and restore them after Editor re-export. Reject any unexpected runtime loss. Test a native Editor open, save and re-export separately before claiming round-trip support.
+
+## Preflight the staged runtime package
+
+Run [check_pack.py](../scripts/check_pack.py) after writing the final staged manifest and sidecars, before `publish()` or any copy into the live directory. From the skill directory, use Python 3.10+ with the standard library. Keep the report outside the package.
+
+```sh
+python3 scripts/check_pack.py "$STAGE/model/character.model3.json" > "$STAGE/pack-report.json"
+```
+
+Stop publication on a nonzero exit. The JSON report lists `ok`, `errors`, `warnings`, cyclic components in `cycles` and an inventory in `files`. Exit 1 means validation failed. Exit 0 allows warnings, so review those before publishing.
+
+- **Files:** `Moc` and at least one PNG texture are required. The checker follows `DisplayInfo`, `Physics`, `Pose`, `UserData`, expression files and motion files including `Sound`. It rejects unsupported reference fields. Use plain slash-separated paths under the manifest directory. Remove URL escapes, queries, fragments and dot segments. A symlink that resolves outside the package fails before the checker opens the target.
+- **JSON:** Fix malformed records, duplicate keys, non-finite numbers and duplicate expression names or parameter IDs within an expression. Valid blends are `Add` (the default), `Multiply` and `Overwrite`. A missing ID in an available display-info list is a warning. Check it against the compiled model because the list may be incomplete.
+- **Motion:** Check segment tags, widths, increasing endpoint times and curve, point and segment counts. Check host support separately. A well-formed cubic can still fail in a linear-only player.
+- **Physics:** Check metadata totals, forces, normalization and vertex fields. Each output needs `1 <= VertexIndex < len(Vertices)` in its own setting. Vertex 0 is fixed. The checker follows parameter inputs through settings to their output IDs. Signed weights count as active. Zero weights and zero output scales break the dependency. A zero-scale output with nonzero weight still writes to its destination. Each feedback component lists all involved parameters and settings and fails preflight. Multiple active writers and a reader preceding its writer are warnings. Review blending and setting order before changing the rig.
+
+This checks nonempty files, the MOC3 header and PNG dimensions. It leaves pixel decoding, audio playback and ArtMesh topology to [runtime validation](runtime-validation.md). Load the published copy in the target Core and keep the render and visual checks in the delivery record.

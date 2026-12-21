@@ -1,6 +1,6 @@
 ---
 name: live2d-performance-qa
-description: Author Live2D idle, gaze, touch and interrupted motions and validate them in the exported Cubism player. Use for robotic loops, blink timing, drag release, motion handoff, deterministic previews, mesh fold scans and delivery acceptance.
+description: Author Live2D idle, gaze, touch and interrupted motions and validate them in the exported Cubism player. Use for robotic loops, blink timing, drag release, motion handoff, deterministic previews, sudden frame changes, mesh fold scans and delivery acceptance.
 license: GFDL-1.3-or-later
 metadata:
   author: Jim@ChenJ.im
@@ -43,6 +43,21 @@ Reset dynamic state between cases. Replay identical inputs on the baseline and c
 - Sweep normalized yaw and pitch on `(cos(t),sin(t))` for t from 0 through 2π, then on `(s,s)` and `(s,-s)` for s from −1 to 1. Map each sign from the default toward its own limit. Include the last sample. With physics off and other inputs fixed, compare the first and last orbit positions. Report the largest adjacent landmark jump and its pose.
 - Combine each expression with both diagonal signs, a blink and each supported vowel. Sample actual clip peaks and in-between frames. Check eye closure, mouth clearance and tracked contact. Render suspect occluders alone and hidden. Re-render at high resolution before declaring a jagged edge a paint defect.
 - Sweep controls through both signs and intermediate values. Track actual visibility, parent opacity, draw order, masks and rendered coverage. Inspect hidden geometry for folds.
+- For occlusion, isolate the receiver and the expected cover in separate renders of the same pose. Check their order and require a nonempty receiver region. Include areas vacated during motion. A solid background or unrelated mesh must not hide a gap. Probe immediately before and after a pose swap, then restore visibility and the neutral pose. Record the worst pose, location and covering alpha.
+
+### Locate one-frame changes
+
+Capture consecutive lossless frames at a fixed rate, with no clock, cursor or other changing UI in the image. Keep a single numbered PNG sequence in the input directory, e.g. `frame8.png`, `frame9.png`, `frame10.png`. Include at least five frames, preferably six on either side of the suspect event. Use Python 3.10+ and Pillow locally:
+
+```sh
+python3 scripts/motion_scan.py frames --fps 60 --start 0.5 --out review/jumps.png
+```
+
+The first input has index 0 at `--start` seconds (default 0). `jumps.json` maps indices to filenames. For frame i, `changes[i-1]` describes the transition from i−1 to i. Read `mean` as the average absolute luma change on an 8-bit scale, compositing transparency over gray. Each 32 px tile is compared with its own history. `tile_mean` reports the rounded average of the tile furthest above its threshold, or the busiest tile if none exceeded it. `tile_box` uses image pixels with right and bottom exclusive.
+
+`spikes` lists transitions exceeding three times the local median of up to six other transitions on either side, for either the whole image or the strongest tile. Floors are 0.05 and 1 respectively. `selected` indexes up to three distinct peaks for five-frame crops. With no flags, the sheet shows the strongest transition for context. Exit 0 means the analysis completed; exit 2 indicates bad input or setup.
+
+Check both sides of each jump. Blinks, cuts and contact can be intentional. Re-render the crop without physics and with the suspect layer isolated. A constant shake or a color change at equal luma can escape this scan. Record the affected mesh and timing before changing the rig. Compare uninterrupted playback separately from independent seeks.
 
 ### Scan indexed triangles
 

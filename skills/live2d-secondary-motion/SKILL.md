@@ -64,10 +64,31 @@ time,point,x,y,base_x,base_y
 
 Run `python3 scripts/trace.py samples.csv --onset 0 --epsilon 0.2` from this skill's directory. Supply one event per file. Specify time in seconds and epsilon in the same units as the coordinates.
 
-The tool subtracts the initial paired offset and measures displacement magnitude. Read the output according to the stimulus:
+By default the tool subtracts the initial paired offset and measures displacement magnitude. Read the output according to the stimulus:
 
 - **Step:** compare `half` across links. It marks the first interpolated crossing of half the peak displacement. Use `final` for a sustained step.
 - **Release:** `settled` marks the first return within epsilon that lasts through the final sample.
 - **Reversal:** inspect the signed x and y differences in the input. Magnitude alone hides direction changes.
 
-Replay a step, a ramp to the same target, a rapid reversal, a hold and a release. Compare root and tip half-peak times and peak travel. Inspect raw outputs as well as rendered vertices. Test 30, 60 and higher refresh rates with identical elapsed-time input. Check for differing residual motion after release, near-zero triangle area, opposite chain crossings and gaps. Report the worst frame at each rate and whether the test used simulated timing or hardware.
+### Measure a signed response
+
+First hold the tilted head still until the hair stops moving. Measure the root-to-tip angle relative to world down, then compare it with the neutral pose. This settled tilt includes gravity. Check the runtime's gravity input before adding a second counter-rotation. Use the settled position as the reference for dynamic overshoot during a fast turn to the same tilt.
+
+Choose one axis and a positive epsilon above the paired trace's noise floor. Record a quiet interval strictly before onset and a sample at onset before motion begins. Signed mode subtracts the median pre-onset paired offset on that axis. Set `--equilibrium` to the independently measured **settled paired offset minus that baseline**, in coordinate units. Split points into separate files if their targets differ. For example, a tip with `x-base_x` of 2 at rest and 6 at a held tilt has these two events:
+
+```sh
+python3 scripts/trace.py turn.csv --onset 1 --epsilon 0.02 --axis x --event step --equilibrium 4
+python3 scripts/trace.py return.csv --onset 3 --epsilon 0.02 --axis x --event release --equilibrium -4
+```
+
+For `step`, start the clock when the input changes and keep the new pose. For `release`, record the settled hold as the baseline and start the clock when the drive lets go. End each capture before the next input. The event labels share the same calculation; the sign of the equilibrium change sets the travel direction.
+
+- `peak` keeps the sign of the largest absolute displacement. `onset_lag` marks the first sample beyond epsilon from baseline, bracketed by a quiet sample at or after onset and a second moving sample on the same side.
+- `settled` marks the first sample of the final interval within epsilon of equilibrium. Capture at least three samples spanning 0.2 s or a full measured period, whichever is longer, after settling. `overshoot` measures distance past equilibrium in the travel direction. Excursions within epsilon count as zero. A positive measurement needs samples past tolerance on both sides of the peak. A target within epsilon of baseline gives no direction for overshoot.
+- `frequency_hz` is the reciprocal of the median full period between same-side peaks. For successive same-side amplitudes A and B measured from equilibrium, use the median log decrement `d = ln(A/B)` to estimate `damping_ratio = d / sqrt((2π)² + d²)`. Treat this as a single-mode estimate. The tool requires at least three alternating, decaying excursions reaching 3× epsilon, each with samples on both sides of its peak outside the tolerance band. Half-periods must agree within a factor of 1.5 and each full cycle must lose more than epsilon.
+
+`unresolved` means the trace does not support that measurement. A monotonic step can settle without a measurable frequency. Check the onset bracket and record a longer tail at a higher sampling rate before interpreting a missing estimate. Check for premature motion if the pre-onset samples exceed tolerance.
+
+### Compare input and display rates
+
+Replay a step, a ramp to the same target, a rapid reversal, a hold and a release. Compare root and tip half-peak times and peak travel. Inspect raw outputs as well as rendered vertices. Compare continuous input with a lower-rate tracker that holds each value until the next update. Keep the solver clock fixed and compare both traces at common timestamps, including the RMS of their signed differences. Repeat at 30, 60 and 120 Hz display rates with identical elapsed-time input. Check for differing residual motion after release, near-zero triangle area, opposite chain crossings and gaps. Report the worst frame at each rate and whether the test used simulated timing or hardware.

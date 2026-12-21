@@ -16,6 +16,14 @@ Compare the exported hierarchy with the editable rig. Record draw order, masks, 
 
 For each outfit, capture the same front view with physics off and again after the simulation settles. Mark the shoulder, elbow, wrist, fingertip, chin contact, pelvis, knee and ankle in canvas coordinates. Label sides from the character's perspective.
 
+Isolate one control at a time with idle, tracking and physics off. Measure both the intended movement and the largest change in a protected landmark from the same reset pose. Sweep intermediate values and both limits before restoring the default.
+
+- Bend one elbow. The cuff must follow the wrist while the opposite wrist stays fixed relative to its shoulder.
+- Move a free hem. Its tip should travel while the sewn edge stays within the agreed seam clearance in the torso frame.
+- Switch an outfit. Check actual garment visibility and compare the underlying skin vertices with the previous pose. Exclude any deliberate pose change by holding the same gesture on both runs.
+
+Record the writer, pose, allowed coupling and measured drift in canvas pixels. Mark binding **fail** if a required response is missing or a protected sample exceeds tolerance. A binding **pass** still leaves unsampled views **unverified** and ambiguous silhouettes in **review**.
+
 ## Shape the body field
 
 1. Separate lean, yaw and weight shift. Model a torso row as an ellipse with horizontal radius a and depth b. For a front surface angle t use `x = a*sin(t)`, `z = b*cos(t)`. At yaw u add `x*(cos(u)-1)+z*sin(u)` to x. Fit a and b per row, blend across shoulders and waist, and reuse the field on fitted layers. Keep loose cloth offsets separate.

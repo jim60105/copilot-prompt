@@ -5,6 +5,8 @@ description: Split illustrations or aligned repaint passes into registered Live2
 
 # Separate artwork without losing registration
 
+For vector artwork, identify surfaces and hidden contours in the original illustration. Trace each independently moving surface as a named SVG group at the original canvas coordinates. Keep local references intact and extend hidden paint through the full travel of the occluder. Review the master and the posed rig. Skip the cutout, matte and edge-repair commands below.
+
 Keep the original untouched. Work locally on an 8-bit copy in one color space. Record the canvas size, top-left origin, draw order and character-relative left/right. Use a fresh output directory for each attempt. Set `S` to this skill's absolute directory. Run [cut_layer.py](scripts/cut_layer.py) with Python 3, Pillow, NumPy and SciPy.
 
 ## Choose the source of the boundary
@@ -45,4 +47,4 @@ Use matching white plates and RGBA cutouts of the same width. Set `--pad-top` ex
 
 Deliver the RGBA crop and `layers.json` with the full `canvas` size and a back-to-front `layers` array. Read each `file` relative to the manifest. Place its top-left at `(x,y)` in canvas pixels and divide texture dimensions by `density` for display. Keep the full mask for corrections. For several cuts, gather uniquely named PNGs beside one manifest, preserve offsets and sort by paint order. Include any reconstructed lower surfaces. Do not use this interchange file to replace a project's native layout.
 
-Recompose in order over the clean underlying art. Compare with the approved neutral and inspect the largest discrepancy. Check the revealed surfaces separately; agreement at rest cannot verify hidden paint. Use `live2d-art-validation` if installed. Flag unresolved contours and supply a list of layers that must move or switch together before rigging.
+Recompose in order over the clean underlying art. Compare with the approved neutral and inspect the largest discrepancy. Check the revealed surfaces separately; agreement at rest cannot verify hidden paint. Flag unresolved contours and supply a list of layers that must move or switch together before rigging.

@@ -25,7 +25,7 @@ For a standalone clip, study its curves and state which host settings remain unk
 Run `scripts/study.py` with Python 3 from the skill directory. Replace the shell variables with paths to the selected files and the exact ID. Omit files you do not need.
 
 ```sh
-# Check manifest references and host mappings.
+# List manifest references and host mappings.
 python3 scripts/study.py "$manifest" "$host"
 
 # List curves and the inputs and outputs of each physics group.
@@ -36,6 +36,8 @@ python3 scripts/study.py --id "$id" "$host" "$physics" "$labels" "$expression" "
 ```
 
 Read each line as `[file, field or zero-based record path, data]`. The ID filter is case-sensitive. Headers and file references can appear even when no records match. Discard partial output if the command fails.
+
+Keep a JSON-only study separate from package preflight. To check physics ordering, map each output ID to its writers, then draw an edge from each writer to every setting that reads its output. Flag cycles, multiple writers and reads before their writers. Report these as possible dependencies, not observed runtime behavior.
 
 Check the source JSON for hotkey bindings or fields the summary omits. If the tool does not recognize a file layout, inspect the JSON directly.
 

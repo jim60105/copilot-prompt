@@ -55,6 +55,16 @@ Distinguish an active all-zero sample (closed pause) from an absent speech strea
 
 ## Check the exported face
 
+Isolate one writer first. Freeze head, gaze, automatic blinking, speech, expression offsets and physics. Capture neutral, midpoint, limit and reset on each side. Check the actual aperture or vertices in socket coordinates as well as rendered visibility. Record the largest unintended displacement in canvas pixels against a tolerance chosen from the artwork.
+
+| Driven control | Required response | Protected sample |
+|---|---|---|
+| One brow | Its inner and outer tips follow the authored arc | Opposite brow and both iris centers |
+| One lid | Its aperture narrows and hides the iris at closure | Opposite aperture and the unmasked iris disk's shape with rebound off |
+| Jaw opening at fixed form | Lower lip follows the jaw and the cavity appears | Brow tips and eye corners |
+
+Account for authored links explicitly. A stationary protected point proves little if the target also failed to move. Reset and compare with neutral before restoring live writers. Report binding **pass** or **fail** independently of visual **review** or **unverified** views.
+
 - **Eyes:** wink on each side and look up and down through diagonal head turns. Check pupil clipping, shared shut time, peak rebound and settling.
 - **Mouth:** hold a full smile and then a frown through each vowel and silence. Check jaw clearance and look for exposed teeth or tongue at closure.
 - **Unexpected motion:** repeat the failing pose with physics disabled to distinguish paint and keyform defects from transient overshoot.

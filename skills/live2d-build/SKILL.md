@@ -12,14 +12,10 @@ Keep the approved artwork separate from generated files. Before rigging the full
 
 ## Choose the next step
 
-- **Artwork preparation:** choose the relevant companion skill below if installed. Keep the original canvas throughout and return to this guide for mesh placement and export.
-  - `live2d-outfit-generation`: create a garment on an approved body. Save the registered parent, locked repaint and edit mask for separation.
-  - `live2d-art-separation`: recover transparent parts from a flat illustration or aligned repaint. Carry crop offsets and reconstructed hidden paint into assembly.
-  - `live2d-svg-reconstruction`: redraw a part as editable groups. Compare the whole drawing with the recomposed groups at export density.
-  - `live2d-art-validation`: check registered artwork before rigging. Review protected pixels, silhouette discrepancies and coverage behind moving parts.
+- **Artwork preparation:** follow [Prepare registered art](#prepare-registered-art). Preserve the original canvas, crop offsets and hidden surfaces. For vector masters, resolve every local reference and ensure each moving surface has a unique group ID before extraction.
 - **Starting from a clean machine:** read [Toolchain](references/toolchain.md) for the tested versions, acquisition steps and which dependencies your workflow can skip.
 - **Generating the rig from code:** follow [Programmatic export](references/programmatic-export.md) for the Python point format, Kotlin adapter and separate MOC3 and CMO3 checks.
-- **Checking an exported model:** use [Runtime validation](references/runtime-validation.md) to drive a manual Web player, measure vertices and record fixed-rate clips.
+- **Checking an exported model:** run `python3 scripts/check_pack.py path/to/model.model3.json` from this skill before publishing the staged package. See [Programmatic export](references/programmatic-export.md) for offline checks. Then use [Runtime validation](references/runtime-validation.md) to drive a manual Web player, measure vertices and record fixed-rate clips.
 
 ## Establish the production contract
 
@@ -37,6 +33,8 @@ Before splitting the art, record the constraints that affect layer boundaries:
 Import the eye with its mask and a movable lid. Load the export in the target Cubism Core and close the lid gradually. Check mask inversion, axis direction, resolution and parameter support. If the host lacks additive blend shapes, choose a compatible target or bake the required combinations into keyforms.
 
 ## Prepare registered art
+
+For SVG projects, treat vector groups and procedural paint as the editable sources. Skip raster matte repair after tracing. Record the source file and group or generator, mirror, extraction state and final parent including visibility gates. Compare shared designs only after checking their motion and draw-order roles. Compute texture costs from actual packed page dimensions and tile reservations, not individual source crops.
 
 1. Select the neutral by silhouette, identity landmarks and separation at wrists, armpits and legs. Require room beyond crown and soles. For generated art, save each candidate's actual seed, expanded prompt, model/version, dimensions, source hash, edit mask and parent. Batch metadata can point at the wrong candidate. Keep design paintovers distinct from references.
 2. Lock the neutral body. Generate or draw clothing in masked passes on the same canvas, inside out. Restore approved pixels outside each mask. Compare pupil centers, iris hue and cheek color in unchanged regions. Keep original cloth grain and stitching when borrowing a bent sleeve silhouette. Get a rear view to design hair hidden behind shoulders.
@@ -69,3 +67,11 @@ Keep vertex indices stable across keys. Add mesh rows where a joint bends or an 
 - Correct neutral, broken turn: hide occluders, freeze physics and sweep intermediate angles. If an edge exists in the isolated art, fix the paint. If relative anchors drift, inspect parenting and interpolation. If only the moving replay fails, inspect timing.
 
 Deliver editable sources separately from runtime files. Resolve every relative file in the model manifest from its containing directory on a case-sensitive filesystem. Load the packaged MOC3 and textures in a clean host, play every clip, switch outfits mid-action and test hit regions after deformation. Keep SDK binaries, weights and working references out of redistribution unless explicitly authorized. Report reproducible build steps, version requirements, observed checks and any missing native Editor or device test.
+
+## Report acceptance by evidence
+
+For each requirement give the tested build, host, stimulus, expected result, observation and artifact. Assign **pass** only for a verified expectation, **fail** for a demonstrated violation, **review** for a candidate needing judgment and **unverified** for missing evidence. Report the following separately:
+
+1. **Package and structure.** Attach the offline report, conversion losses and actual Core consistency/load results. Record editable-project readback and native Editor reopening separately. A readable file header cannot establish either.
+2. **Binding behavior.** Reset to the same neutral, freeze competing writers and sweep one parameter through both sides of its default and intermediate keys. For each sample check a target that must respond and a protected control that must stay within a stated tolerance. Measure in the common parent's frame. Restore the default and compare with the original before testing combined inputs.
+3. **Visual quality and timing.** Review registered neutral and close-up renders, continuous playback and the worst transition with neighboring frames. Cite unresolved seams or approvals still needed. Keep visual status independent of numeric results and report each target host separately.

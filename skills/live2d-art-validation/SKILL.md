@@ -1,58 +1,57 @@
 ---
 name: live2d-art-validation
-description: Check Live2D source art before rigging. Compare a PNG, a flattened PSD export or registered SVG renders against approved art. Use for layer recomposition, silhouette overlap, contour offsets, repaint drift, missing details, matte halos and gaps behind removable clothes.
+description: Audit Live2D SVG masters, export groups, local references, paths and coordinate systems. Trace source reuse to ArtMesh bindings and verify moving coverage in the player. Compare registered renders when a visual reference is available.
 ---
 
-# Validate registered artwork
+# Validate artwork from the master to the moving model
 
-Set `S` to this skill's absolute directory. Run [compare.py](scripts/compare.py) locally with Python 3.10+, Pillow, NumPy and SciPy. Keep the approved reference read-only. Use a fresh report directory per check.
+Keep references read-only and run checks locally. Set `S` to this skill's absolute directory.
 
-## Establish the comparison
+## Check the SVG masters
 
-1. Record which change is intentional, the approved reference, canvas coordinates, density and visible layer set. Use decoded 8-bit PNGs in the same color space. Export PSD masks, blend modes and adjustment effects in the authoring application before comparing. Keep a transparent isolated render for silhouette checks.
-2. Confirm scale and position using two distant unchanged anchors. Do not auto-align on the feature under review. Stop on a mismatched crop, color profile, camera or unknown origin.
-3. Define limits before measuring. Use exact equality for unchanged regions and lossless round trips. Set contour tolerances from the approved stroke or seam clearance at display scale. A large garment can lose a thin strap without much change in overlap.
+Run [audit_svg.py](scripts/audit_svg.py) with Python 3.10+ before extraction. Pass a file or directory. This check uses the standard library and does not render images.
 
-## Select a check
+```sh
+python3 "$S/scripts/audit_svg.py" path/to/masters
+```
 
-**Recomposition.** Supply an approved composite and a candidate PNG or a layer manifest. Add `--under clean.png` only when the clean underlying surface is missing from the candidate. Require the same backing as the reference.
+Use static SVG with positive integer dimensions and named paint groups directly under the root or one anonymous wrapper. Start group IDs with an ASCII letter and use letters, digits or underscores thereafter. The JSON report maps each path to `errors`, `warnings` and `groups` (export ID to fingerprint). Exit 1 indicates errors. Fix duplicate IDs, broken references, invalid geometry, unsupported resources and invalid viewport dimensions at the source. Inspect empty groups and unused definitions before deleting anything. A module may use local coordinates, a negative viewBox origin or a deliberate scale.
+
+## Trace artwork to bindings
+
+Use the editor's object hierarchy or an export manifest for this step. The SVG checker does not read a rig. If you only have artwork, report binding and visibility as unverified.
+
+- Map each drawable to its source file and group, reflection or procedural generator. Record the source revision at extraction. A structural pass cannot establish whether retained art matches today's master.
+- Matching fingerprints identify reuse. Only consider merging meshes with the same placement, topology, keyed geometry, masks, ancestor gates and draw-order role. Check for independent consumers, physics and pose transitions. If both can appear, verify whether their combined opacity is intentional. Never auto-delete a match.
+- A closed gate at rest does not prove that a layer is unreachable. Check whether the layer and all its parents can contribute together, including between keys. Keep hit areas and mask sources separate from visible paint.
+- Divide reserved tile area by actual packed page area to measure utilization. For RGBA8, count four bytes per page pixel. For each additional mip level, halve each dimension, round down and clamp to one through the final 1×1 level. This estimates storage, not GPU usage.
+
+## Check moving coverage
+
+In the target player, freeze time and isolate the intended receiver and cover at the same pose. Require material in the control region and check depth. Sample intermediate states and vacated areas, such as rear hair behind a turning cheek or a sleeve across an arm swap. A background, neutral composite or shifted crop cannot establish coverage after deformation.
+
+For vector masters, fix the SVG, generator or binding. Skip raster cutout checks and repairs.
+
+## Optional render comparisons for other workflows
+
+Use these tools for an explicit comparison of registered renders or original raster work. They require Pillow, NumPy and SciPy. Use a new report directory under an existing parent. Check two unchanged anchors, density, color space, backing, camera and crop origin first. Never auto-align on the feature under review.
 
 ```sh
 python3 "$S/scripts/compare.py" original.png parts/layers.json rebuilt --max-delta 0
+python3 "$S/scripts/compare.py" traced-source.png render.png contour --alpha 128 --max-edge 1
+python3 "$S/scripts/compare.py" parent.png locked.png identity --protect preserve.png --pixels-only
+python3 "$S/scripts/coverage.py" parts/layers.json hair-check --front Face --rear BackHair --erode 12 --shift -24 0 --shift 24 0
 ```
 
-Use this interchange format for simple source-over layers, back to front. Resolve filenames inside the manifest directory. Set `x,y` to the crop's top-left corner on the logical canvas. Give each texture an integer pixel density and a size divisible by that density. Set `--scale 2` for a reference twice the logical dimensions. Compare at native density before reducing to display scale; the helper uses a box filter per layer.
+For [compare.py](scripts/compare.py), use two aligned renders or a reference and a manifest like the one below. Store crops inside the manifest directory in back-to-front order. `x,y` are logical canvas origins. `density` is an integer. Use `--scale 2` for a double-size reference. The tools also read native layouts with `rect` and `image` fields.
 
 ```json
-{
-  "canvas": [640, 800],
-  "layers": [
-    {"id":"Sleeve", "file":"sleeve.png", "x":80, "y":180, "density":1},
-    {"id":"Cuff", "file":"cuff.png", "x":92, "y":310, "density":2}
-  ]
-}
+{"canvas":[640,800],"layers":[
+  {"id":"BackHair","file":"back.png","x":80,"y":100,"density":1},
+  {"id":"Face","file":"face.png","x":92,"y":120,"density":2}
+]}
 ```
 
-**Redraw.** Compare isolated transparent silhouettes, including holes. For a part allowed one reference pixel of boundary drift, run:
+Read `metrics.json` and inspect the worst locations. `delta.png` shows maximum premultiplied channel differences. `edges.png` shows reference-only edges in cyan, candidate-only in magenta and common edges in white. Use transparent isolates for contour checks. Choose the tolerance from the approved stroke or seam clearance. Define protection masks independently of observed changes.
 
-```sh
-python3 "$S/scripts/compare.py" traced-source.png render.png contour --alpha 128 --max-edge 1
-```
-
-Read `edges.png` with cyan for reference-only edges, magenta for candidate-only edges and white for overlap. Inspect both worst `(x,y)` positions in `metrics.json`. Distances measure nearest boundary pixel centers in each direction, including the 95th percentile and maximum. Use `--min-iou` for an agreed intersection-over-union floor. Check a second alpha threshold for translucent edges. Never judge a part from the alpha of an opaque background.
-
-**Protected pixels.** Compare an approved parent against a new outfit pass. Paint an independent protection mask over areas that must remain fixed. White (128 or higher) demands exact equality including alpha and hidden RGB. Use the original protection intent; deriving this mask from observed differences would hide drift.
-
-```sh
-python3 "$S/scripts/compare.py" parent.png locked.png identity --protect preserve.png --pixels-only
-```
-
-Open `protected-changes.png` for violations. Check the same eye centers and cheek patches on both frames. Stop if the allowed edit overlaps a landmark that should remain fixed. Repair the mask or regenerate the pass.
-
-## Review evidence and route failures
-
-- Inspect `candidate.png` and `delta.png`. Read delta as the maximum absolute change across premultiplied RGB and alpha per pixel, on a 0–255 scale. Inspect `worst_xy` even when the mean is small. Increase contrast on a copy for faint errors. For missing or contradictory metadata, return to layer assembly before adjusting the artwork.
-- For a colored rim visible mainly on dark backing, inspect the original semi-transparent edge RGB. For paired contours displaced by the same amount across a part, check offset and density. For missing holes or broken strands, inspect the source mask before changing the renderer.
-- Toggle each occluder off and shift it through the planned travel in both directions. Inspect exposed paint, endpoints and contact shadows on light, dark and saturated backgrounds. Mark coverage unverified if travel bounds are unknown. Test runtime deformation separately after rigging.
-
-Treat exit 1 as a failed comparison and exit 2 as invalid input or setup. Investigate an empty silhouette; for intentionally transparent comparisons use `--pixels-only`. Exit 0 means the requested checks passed. Without explicit limits, treat numeric results as measurements, not approval. Deliver the report directory with a decision for each check, the worst discrepancy, allowed exceptions and any untested views.
+[coverage.py](scripts/coverage.py) tests **translation only** for unrigged illustrations. The required region defaults to the unshifted front silhouette. `--mask` replaces it. The first pose removes the front unless `--shifts-only` is set. Use measured offsets and keep thin seams in scope when choosing erosion. `gaps.png` marks missing coverage across poses. For both comparison tools, exit 1 indicates a failed comparison and exit 2 indicates invalid input or setup. Without explicit limits, report measurements rather than approval.

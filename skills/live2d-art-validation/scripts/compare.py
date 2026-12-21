@@ -10,37 +10,14 @@ from PIL import Image, ImageChops
 from scipy.ndimage import binary_erosion
 from scipy.spatial import cKDTree
 
+from registered import composite, read_manifest
+
 
 def recompose(path, size, scale):
-    manifest = json.loads(path.read_text())
-    width, height = manifest['canvas']
+    (width, height), layers = read_manifest(path)
     if (width * scale, height * scale) != size:
         raise ValueError('manifest canvas at requested scale must match the reference')
-    canvas = Image.new('RGBA', size)
-    root = path.parent.resolve()
-    ids = set()
-    for layer in manifest['layers']:
-        name = layer['id']
-        if not name or name in ids:
-            raise ValueError(f'empty or duplicate layer ID: {name}')
-        ids.add(name)
-        file = Path(layer['file'])
-        if file.is_absolute() or not (root / file).resolve().is_relative_to(root):
-            raise ValueError(f'layer path outside manifest directory: {file}')
-        x, y, density = layer['x'], layer['y'], layer['density']
-        if any(type(n) is not int for n in (x, y, density)) or min(x, y) < 0 or density < 1:
-            raise ValueError(f'invalid origin or density: {name}')
-        with Image.open(root / file) as source:
-            w, h = source.size
-            if w % density or h % density or x + w // density > width or y + h // density > height:
-                raise ValueError(f'fractional crop or outside canvas: {name}')
-            part = source.convert('RGBA')
-        if scale != density:
-            part = part.resize((w // density * scale, h // density * scale), Image.Resampling.BOX)
-        canvas.alpha_composite(part, (x * scale, y * scale))
-    if not ids:
-        raise ValueError('empty layer list')
-    return canvas
+    return composite(size, layers, scale)
 
 
 def edge(mask):
