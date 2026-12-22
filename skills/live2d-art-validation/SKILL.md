@@ -1,6 +1,6 @@
 ---
 name: live2d-art-validation
-description: Audit Live2D SVG masters, export groups, local references, paths and coordinate systems. Trace source reuse to ArtMesh bindings and verify moving coverage in the player. Compare registered renders when a visual reference is available.
+description: Audit Live2D SVG masters, export groups, local references, paths and coordinate systems. Check contour overlaps, nail clearance and mirrored views in registered renders. Trace source reuse to ArtMesh bindings and verify moving coverage in the player.
 ---
 
 # Validate artwork from the master to the moving model
@@ -16,6 +16,18 @@ python3 "$S/scripts/audit_svg.py" path/to/masters
 ```
 
 Use static SVG with positive integer dimensions and named paint groups directly under the root or one anonymous wrapper. Start group IDs with an ASCII letter and use letters, digits or underscores thereafter. The JSON report maps each path to `errors`, `warnings` and `groups` (export ID to fingerprint). Exit 1 indicates errors. Fix duplicate IDs, broken references, invalid geometry, unsupported resources and invalid viewport dimensions at the source. Inspect empty groups and unused definitions before deleting anything. A module may use local coordinates, a negative viewBox origin or a deliberate scale.
+
+## Review overlapping outlines before rigging
+
+Use the grid and anchors from [SVG reconstruction](../live2d-svg-reconstruction/SKILL.md). Keep the same crop for the original reference and both revisions. Overlay only the visible ink on the reference. Outlining a closed nail fill invents a line where the artist left an open arc.
+
+For a second proof, give each digit's ink a distinct temporary color in a render copy. Keep the original clips and paint order. Follow each color from the web around the tip. At each T junction the nearer line should continue smoothly past the end of the farther one. Compare the unmodified render at display size beside an approved limb.
+
+Check each view separately on transparent backing. These checks require rendered masks or isolated groups. `audit_svg.py` checks the document only.
+
+- **Clearance.** Render a detail such as a nail, including its ink, separately from the surrounding contours. Exclude cast shadows. Check that both masks contain paint before testing for unintended intersections. Inspect close calls at higher density and at display size. A gap alone cannot establish that the detail follows the reference.
+- **Coverage.** Stack only matching variants in draw order. For each pair of overlapping layers, mark the region where the front must fully hide the rear. Exclude intentional openings. Within that region, inspect pixels where the rear has nonzero alpha and the front is less than opaque. Confirm that the isolated rear layer contains paint in the test region.
+- **Reflection.** Verify the source ID and axis. Apply the inverse reflection to the mirrored group in vector space before rendering it against the source. A pixel flip after rasterization can shift a faint antialiased edge by one sample. Inspect the edge before changing the path.
 
 ## Trace artwork to bindings
 

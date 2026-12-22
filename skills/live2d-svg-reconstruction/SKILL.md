@@ -1,6 +1,6 @@
 ---
 name: live2d-svg-reconstruction
-description: Redraw raster character parts as editable, registered SVG groups for Live2D. Use to trace PNG layers, recover occluded contours, preserve line weight across densities, rasterize named groups or diagnose differences between a vector drawing and its separate textures.
+description: Redraw raster character parts as editable, registered SVG groups for Live2D. Use to trace PNG layers on a grid, recover occluded contours, preserve line weight across densities, rasterize named groups or diagnose differences between a vector drawing and its separate textures. Covers overlapping fingers and toes, foreshortened nails and mirrored views.
 ---
 
 # Rebuild a part in SVG
@@ -12,6 +12,18 @@ Start with one high-risk part such as a cuff overlapping a hand. Keep the origin
 1. Recover the logical canvas, crop offset and texture density. Map a local texture point `(u,v)` to `(x + u/density, y + v/density)`. Use pixel centers consistently. Never fit the part to its own new bounding box after tracing.
 2. Fix the SVG's integer width and height. Record the `viewBox` origin and scale, which can differ from the output dimensions. For a full document, keep canvas coordinates throughout. For a small module, use local coordinates and carry its origin into the assembly manifest exactly once. Keep the reference outside the export copy.
 3. Mark two immovable anchors and one point that must slide, such as a cuff seam endpoint. Identify the surfaces visible in each legal pose. Preserve approved line positions on visible spans. Flag inferred contours behind occluders for review.
+
+For a turn sheet, identify the anatomical side of each reference. Register each view once against the joint and a second landmark such as the ground line. Draw a grid in canvas units over the enlarged reference. Mark the tips and the junctions where one contour disappears behind another. Use the same transform for every detail in that view. Fitting a separate crop to each nail hides position errors.
+
+Redraw the visible surfaces for each angle. Check the anatomical side using a landmark such as the thumb or big toe. If the opposite limb is symmetric, reflect the finished group with a local `use`. For a vertical axis at `x = c` in the parent coordinate system, map each point to `(2c - x, y)`. In SVG, scale horizontally by `-1` and then translate horizontally by twice the axis coordinate.
+
+## Draw overlapping fingers and toes
+
+Read the overlap order at each junction in the registered view. A digit can overlap both neighbors, so drawing in anatomical order may put the wrong contour on top. Draw from far to near. Continue the nearer contour from the web around the tip in one smooth curve. End the farther line under it to form a T. Stroking a scalloped silhouette and adding separators afterward can leave a hook or a dark knot at the join.
+
+Trace the nail plate and its visible ink separately. Keep the color continuous over the curved surface. Where the edge turns out of sight, taper the ink to zero and keep only the visible arcs. If a nail touches a seam, recheck its tilt and tip against the grid before shrinking it.
+
+Compare the result beside an approved limb at the same canvas scale. Sample the silhouette and interior creases separately. A centered stroke clipped to the inside of its own path shows half its nominal width along a straight edge. Match the visible weight after transforms and clipping. Follow the reference where a crease tapers or changes color.
 
 ## Design groups for motion
 
