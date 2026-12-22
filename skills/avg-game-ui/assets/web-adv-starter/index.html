@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ADV UI starter</title>
+<link rel="stylesheet" href="adv.css">
+</head>
+<body>
+<main id="game" data-screen="title">
+
+  <section id="title" aria-labelledby="game-title">
+    <h1 id="game-title" data-t="title"></h1>
+    <nav class="menu" data-nav>
+      <button type="button" data-act="continue" data-t="continue"></button>
+      <button type="button" data-act="start" data-t="start"></button>
+      <button type="button" data-act="load" data-t="load"></button>
+      <button type="button" data-act="settings" data-t="settings"></button>
+    </nav>
+  </section>
+
+  <section id="stage" hidden>
+    <!-- Layer order: background, sprites, reading layer. Dialogs use the top layer. -->
+    <div id="bg" aria-hidden="true"></div>
+    <div id="sprites" aria-hidden="true"></div>
+    <div id="advance-area"></div>
+
+    <div id="choices" class="menu" role="group" data-nav hidden></div>
+
+    <div id="box">
+      <div id="box-inner">
+        <p id="who"></p>
+        <p id="what"><span id="shown"></span><span id="ctc" aria-hidden="true"></span></p>
+      </div>
+      <nav id="quick" data-nav>
+        <button type="button" data-act="log" data-t="log"></button>
+        <button type="button" data-act="auto" data-t="auto" aria-pressed="false"></button>
+        <button type="button" data-act="skip" data-t="skip" aria-pressed="false"></button>
+        <button type="button" data-act="save" data-t="save"></button>
+        <button type="button" data-act="load" data-t="load"></button>
+        <button type="button" data-act="hide" data-t="hide"></button>
+        <button type="button" data-act="settings" data-t="settings"></button>
+      </nav>
+    </div>
+    <button type="button" id="restore" data-act="hide" data-t="show" hidden></button>
+  </section>
+
+  <!-- One polite region receives each complete line, never the typewriter. -->
+  <div id="live" class="sr" aria-live="polite"></div>
+  <div id="toast" popover="manual" role="status"></div>
+</main>
+
+<dialog id="log-dialog" aria-labelledby="log-h">
+  <h1 id="log-h" data-t="log"></h1>
+  <ol id="log-list" class="scroll"></ol>
+  <form method="dialog"><button data-t="close"></button></form>
+</dialog>
+
+<dialog id="slots-dialog" aria-labelledby="slots-h">
+  <h1 id="slots-h"></h1>
+  <div id="slots" class="scroll" data-nav></div>
+  <form method="dialog"><button data-t="close"></button></form>
+</dialog>
+
+<dialog id="settings-dialog" aria-labelledby="settings-h">
+  <h1 id="settings-h" data-t="settings"></h1>
+  <div id="settings" class="scroll"></div>
+  <form method="dialog"><button data-t="close"></button></form>
+</dialog>
+
+<dialog id="confirm-dialog" aria-labelledby="confirm-h">
+  <h1 id="confirm-h"></h1>
+  <form method="dialog" data-nav>
+    <button value="no" data-t="cancel" autofocus></button>
+    <button value="yes" id="confirm-yes"></button>
+  </form>
+</dialog>
+
+<script src="story.js"></script>
+<script src="adv.js"></script>
+</body>
+</html>
