@@ -8,16 +8,16 @@ metadata:
 
 # Create AGENTS.md Instructions
 
-Create or update `AGENTS.md` file for the project.
+Create or update `AGENTS.md` file for the project. If there is a `CLAUDE.md`, migrate it into `AGENTS.md`.
 
 ## Steps
 
 1. Review all following documentations to understand what constitutes a well-crafted `AGENTS.md`
    - https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot
-   - https://claude.com/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models
+   - https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/
 2. Conduct a thorough examination of the codebase to understand the architecture and stylistic conventions.
-3. Check if `AGENTS.md`,  `.github/copilot-instructions.md` or `CLAUDE.md` already exists. If found, analyze its contents to extract pertinent information for the new file.
-4. Compose a `AGENTS.md` document including:
+3. Check if `AGENTS.md`, `.github/copilot-instructions.md` or `CLAUDE.md` already exists. If found, analyze its contents to extract pertinent information for the new file.
+4. Compose an `AGENTS.md` document including:
    - A concise summary of the project's objectives and functionalities.
    - A clear delineation of coding style and formatting standards.
    - Guidance on usage of any unconventional libraries, frameworks, or tools.
