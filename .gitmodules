@@ -10,3 +10,6 @@
 [submodule "skills/fix-ci-until-green"]
 	path = skills/fix-ci-until-green
 	url = https://github.com/jim60105/fix-ci-until-green.git
+[submodule "skills/fantasy-name-generator"]
+	path = skills/fantasy-name-generator
+	url = https://github.com/jim60105/fantasy-name-generator.git
