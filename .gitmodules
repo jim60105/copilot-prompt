@@ -7,3 +7,6 @@
 [submodule "skills/chinese-traditional-conversion"]
 	path = skills/chinese-traditional-conversion
 	url = https://github.com/jim60105/chinese-traditional-conversion.git
+[submodule "skills/fix-ci-until-green"]
+	path = skills/fix-ci-until-green
+	url = https://github.com/jim60105/fix-ci-until-green.git
