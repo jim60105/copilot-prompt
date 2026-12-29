@@ -1,3 +1,6 @@
 [submodule "skills/git-sus"]
 	path = skills/git-sus
 	url = https://github.com/jim60105/git-sus.git
+[submodule "skills/bash-script-writer"]
+	path = skills/bash-script-writer
+	url = https://github.com/jim60105/bash-script-writer.git
