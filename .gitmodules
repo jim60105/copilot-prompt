@@ -4,3 +4,6 @@
 [submodule "skills/bash-script-writer"]
 	path = skills/bash-script-writer
 	url = https://github.com/jim60105/bash-script-writer.git
+[submodule "skills/chinese-traditional-conversion"]
+	path = skills/chinese-traditional-conversion
+	url = https://github.com/jim60105/chinese-traditional-conversion.git
