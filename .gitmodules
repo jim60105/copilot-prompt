@@ -1,0 +1,3 @@
+[submodule "skills/git-sus"]
+	path = skills/git-sus
+	url = https://github.com/jim60105/git-sus.git
