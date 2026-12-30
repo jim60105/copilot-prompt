@@ -13,3 +13,7 @@
 [submodule "skills/fantasy-name-generator"]
 	path = skills/fantasy-name-generator
 	url = https://github.com/jim60105/fantasy-name-generator.git
+[submodule "skills/python-script-writer"]
+	path = skills/python-script-writer
+	url = https://github.com/jim60105/python-script-writer.git
+	branch = master
